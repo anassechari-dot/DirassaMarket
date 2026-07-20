@@ -1,0 +1,2478 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DirasaMarket - Place de marché EdTech ESEF Maroc (P2P & B2G)</title>
+    <meta name="description" content="Plateforme d'apprentissage et de vente de cours vidéo par les étudiants de l'ESEF pour le programme national marocain. Partenariat B2G et soutien scolaire.">
+    <style>
+        /* Import Google Font Outfit */
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+
+        :root {
+            --primary: #1E3A8A;       /* Bleu Roi / Éducation */
+            --primary-dark: #172554;
+            --primary-light: #3B82F6;
+            --primary-glow: rgba(30, 58, 138, 0.12);
+            --secondary: #047857;     /* Vert Émeraude / Maroc */
+            --secondary-hover: #065f46;
+            --secondary-light: #D1FAE5;
+            --secondary-glow: rgba(4, 120, 87, 0.15);
+            --accent: #D97706;        /* Ambre / Or pour le Boost */
+            --accent-light: #FEF3C7;
+            --bg-main: #F4F6F9;       /* Fond gris-bleu très doux */
+            --bg-card: #FFFFFF;
+            --bg-alt: #E8EEF5;
+            --text-main: #0F172A;
+            --text-muted: #475569;
+            --text-light: #94A3B8;
+            --border-color: #E2E8F0;
+            
+            /* Shadows & Radius */
+            --shadow-sm: 0 2px 4px 0 rgba(15, 23, 42, 0.04);
+            --shadow-md: 0 4px 12px -2px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+            --shadow-lg: 0 12px 24px -4px rgba(15, 23, 42, 0.08), 0 4px 12px -2px rgba(15, 23, 42, 0.04);
+            --shadow-xl: 0 25px 50px -12px rgba(15, 23, 42, 0.15);
+            
+            --radius-sm: 0.375rem;
+            --radius-md: 0.5rem;
+            --radius-lg: 0.75rem;
+            --radius-xl: 1.25rem;
+            
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            /* Trame de cahier d'écolier mathématique */
+            background-image: 
+                linear-gradient(rgba(30, 58, 138, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(30, 58, 138, 0.04) 1px, transparent 1px);
+            background-size: 28px 28px;
+            background-position: center top;
+            color: var(--text-main);
+            line-height: 1.5;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Watermarks scolaires colorés en arrière-plan */
+        .school-watermark {
+            position: absolute;
+            color: var(--primary-light);
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: 0;
+            transition: var(--transition);
+        }
+
+        /* Container */
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Header / Navigation */
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .navbar-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 76px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            text-decoration: none;
+            font-weight: 900;
+            font-size: 1.5rem;
+            color: var(--primary);
+            letter-spacing: -0.025em;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            box-shadow: 0 4px 10px var(--primary-glow);
+        }
+
+        .nav-links-desktop {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            transition: var(--transition);
+            font-size: 0.95rem;
+            cursor: pointer;
+            position: relative;
+            padding: 0.25rem 0;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-link.active {
+            color: var(--primary);
+        }
+
+        /* Hamburger Button */
+        .hamburger-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-main);
+            cursor: pointer;
+            padding: 0.5rem;
+            z-index: 200;
+            border-radius: var(--radius-sm);
+        }
+
+        .hamburger-menu-btn:hover {
+            background-color: var(--bg-alt);
+        }
+
+        /* Mobile Drawer */
+        .mobile-drawer {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 100%;
+            max-width: 320px;
+            height: 100vh;
+            background-color: white;
+            z-index: 1000;
+            box-shadow: var(--shadow-xl);
+            display: flex;
+            flex-direction: column;
+            padding: 2rem 1.5rem;
+            transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .mobile-drawer.open {
+            right: 0;
+        }
+
+        .drawer-overlay {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(15, 23, 42, 0.5);
+            backdrop-filter: blur(4px);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .drawer-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .drawer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.5rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1rem;
+        }
+
+        .drawer-close-btn {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            line-height: 1;
+            color: var(--text-muted);
+        }
+
+        .drawer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .drawer-link {
+            text-decoration: none;
+            color: var(--text-main);
+            font-size: 1.15rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.75rem 1rem;
+            border-radius: var(--radius-md);
+            transition: var(--transition);
+        }
+
+        .drawer-link:hover, .drawer-link.active {
+            background-color: var(--primary-glow);
+            color: var(--primary);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius-lg);
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            box-shadow: 0 4px 12px var(--primary-glow);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px var(--primary-glow);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary);
+            color: white;
+            box-shadow: 0 4px 12px var(--secondary-glow);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--secondary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px var(--secondary-glow);
+        }
+
+        .btn-outline {
+            border-color: var(--border-color);
+            background-color: white;
+            color: var(--text-muted);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            border-color: var(--text-light);
+        }
+
+        .btn-accent {
+            background: linear-gradient(135deg, var(--accent) 0%, #F59E0B 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(217, 119, 6, 0.2);
+        }
+
+        .btn-accent:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(217, 119, 6, 0.35);
+        }
+
+        /* Pages */
+        .page {
+            display: none;
+            animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            min-height: calc(100vh - 76px - 280px);
+            padding-bottom: 5rem;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Page 1: Landing Page - Hero Section */
+        .hero {
+            background: radial-gradient(circle at 90% 10%, rgba(37, 99, 235, 0.08) 0%, transparent 60%),
+                        radial-gradient(circle at 10% 90%, rgba(4, 120, 87, 0.06) 0%, transparent 50%),
+                        linear-gradient(180deg, #FFFFFF 0%, var(--bg-main) 100%);
+            padding: 6rem 0;
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.4rem 1rem;
+            background-color: white;
+            border: 1px solid var(--border-color);
+            border-radius: 9999px;
+            box-shadow: var(--shadow-sm);
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+        }
+
+        .hero-badge svg {
+            color: var(--secondary);
+        }
+
+        .hero-title {
+            font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+            font-weight: 900;
+            line-height: 1.1;
+            color: var(--primary-dark);
+            letter-spacing: -0.04em;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-title span {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.05rem, 2vw, 1.2rem);
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1.25rem;
+            margin-bottom: 3.5rem;
+        }
+
+        .hero-features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            border-top: 1px solid var(--border-color);
+            padding-top: 2rem;
+            width: 100%;
+        }
+
+        .hero-feature-card {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .hero-feature-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: var(--secondary-light);
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .hero-feature-text {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.3;
+        }
+
+        .hero-visual {
+            position: relative;
+        }
+
+        .hero-illustration-container {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-xl);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-lg);
+            transform: rotate(1.5deg);
+            transition: var(--transition);
+        }
+
+        .hero-illustration-container:hover {
+            transform: rotate(0) scale(1.02);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .hero-mock-video {
+            aspect-ratio: 16/10;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, #0F172A 100%);
+            border-radius: var(--radius-lg);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-mock-curves {
+            position: absolute;
+            inset: 0;
+            opacity: 0.15;
+            pointer-events: none;
+        }
+
+        .hero-play-icon {
+            width: 68px;
+            height: 68px;
+            background-color: var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            box-shadow: 0 8px 24px var(--secondary-glow);
+            cursor: pointer;
+            transition: var(--transition);
+            z-index: 10;
+        }
+
+        .hero-play-icon:hover {
+            transform: scale(1.1);
+            background-color: var(--secondary-hover);
+        }
+
+        /* Business Rules / Concept Cards */
+        .section-title-container {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-badge {
+            color: var(--secondary);
+            font-size: 0.85rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .section-headline {
+            font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+            font-weight: 900;
+            color: var(--primary-dark);
+            letter-spacing: -0.03em;
+        }
+
+        .concept-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .concept-card {
+            background-color: white;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-xl);
+            padding: 2.5rem;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .concept-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background-color: var(--border-color);
+            transition: var(--transition);
+        }
+
+        .concept-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(30, 58, 138, 0.1);
+        }
+
+        .concept-card.math:hover::before { background-color: #EF4444; }
+        .concept-card.svt:hover::before { background-color: var(--secondary); }
+        .concept-card.phys:hover::before { background-color: var(--primary-light); }
+
+        .concept-icon-box {
+            width: 52px;
+            height: 52px;
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-weight: bold;
+        }
+
+        .concept-icon-box.blue { background-color: var(--primary-glow); color: var(--primary); }
+        .concept-icon-box.green { background-color: var(--secondary-light); color: var(--secondary); }
+        .concept-icon-box.amber { background-color: var(--accent-light); color: var(--accent); }
+
+        .concept-title {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+        }
+
+        .concept-desc {
+            font-size: 0.925rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* Catalogue */
+        .catalog-box {
+            background-color: white;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-xl);
+            padding: 3rem 2rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .filter-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 3.5rem;
+        }
+
+        .level-pills {
+            display: flex;
+            background-color: var(--bg-main);
+            padding: 0.4rem;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+            max-width: 100%;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        .level-pill {
+            padding: 0.5rem 1.75rem;
+            border-radius: var(--radius-lg);
+            border: none;
+            font-weight: 700;
+            color: var(--text-muted);
+            background: transparent;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .level-pill.active {
+            background-color: white;
+            color: var(--primary);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .subject-pills {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.6rem;
+            max-width: 900px;
+        }
+
+        .subject-pill-btn {
+            padding: 0.5rem 1.25rem;
+            border-radius: 9999px;
+            background-color: var(--bg-main);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .subject-pill-btn:hover, .subject-pill-btn.active {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: 0 4px 8px var(--primary-glow);
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            gap: 2rem;
+        }
+
+        /* Course Card Redesign */
+        .card-course {
+            background-color: white;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            transition: var(--transition);
+        }
+
+        .card-course:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Colored top line per theme */
+        .card-course.math { border-top: 4px solid #EF4444; }
+        .card-course.geom { border-top: 4px solid #EAB308; }
+        .card-course.svt { border-top: 4px solid var(--secondary); }
+        .card-course.phys { border-top: 4px solid var(--primary-light); }
+        .card-course.fr { border-top: 4px solid #A855F7; }
+        .card-course.phil { border-top: 4px solid #6366F1; }
+        .card-course.default { border-top: 4px solid var(--primary); }
+
+        .card-thumb-area {
+            position: relative;
+            aspect-ratio: 16/9;
+            background-color: var(--bg-main);
+            overflow: hidden;
+        }
+
+        .card-badge-overlay {
+            position: absolute;
+            top: 0.75rem;
+            left: 0.75rem;
+            right: 0.75rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-body-area {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .card-subject-tag {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-title-text {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+            line-height: 1.35;
+            margin-bottom: 0.75rem;
+            height: 3.1rem;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+
+        .card-instructor-box {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-top: auto;
+            margin-bottom: 1.25rem;
+            padding-top: 0.75rem;
+        }
+
+        .card-avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background-color: var(--primary-glow);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.8rem;
+            border: 1.5px solid white;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .card-inst-name {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .card-inst-school {
+            font-size: 0.725rem;
+            color: var(--text-muted);
+            display: block;
+        }
+
+        .card-footer-area {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--border-color);
+            padding-top: 1rem;
+        }
+
+        .card-price {
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: var(--text-main);
+        }
+
+        /* B2G Section Design */
+        .b2g-showcase {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, #0B132B 100%);
+            border-radius: var(--radius-xl);
+            padding: 4.5rem 3rem;
+            color: white;
+            box-shadow: var(--shadow-xl);
+            margin-top: 5rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .b2g-box-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        /* Dashboard specific layout */
+        .dash-layout {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 2rem;
+            margin-top: 2.5rem;
+        }
+
+        .dash-sidebar {
+            background-color: white;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-xl);
+            padding: 1.5rem;
+            height: fit-content;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .dash-sidebar-nav {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .dash-sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.925rem;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .dash-sidebar-link:hover, .dash-sidebar-link.active {
+            background-color: var(--primary-glow);
+            color: var(--primary);
+        }
+
+        .dash-main-card {
+            background-color: white;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-xl);
+            padding: 2.5rem 2rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* VOD player style */
+        .player-dark-section {
+            background-color: #0B0F19;
+            border-radius: var(--radius-xl);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-xl);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            margin-bottom: 2rem;
+        }
+
+        /* SVG graph in Dashboard */
+        .svg-chart-container {
+            width: 100%;
+            height: 180px;
+            background-color: var(--bg-main);
+            border-radius: var(--radius-lg);
+            padding: 1rem;
+            margin-top: 1.5rem;
+            border: 1px solid var(--border-color);
+        }
+
+        /* Responsive styling */
+        @media (max-width: 992px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+                text-align: center;
+            }
+            .hero-content {
+                align-items: center;
+            }
+            .hero-actions {
+                justify-content: center;
+            }
+            .hero-features {
+                margin: 0 auto;
+                max-width: 600px;
+            }
+            .b2g-box-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            .dash-layout {
+                grid-template-columns: 1fr;
+            }
+            .dash-sidebar {
+                display: none; /* Side nav turns into a simple top switcher in responsive if needed, otherwise layout stacks */
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links-desktop {
+                display: none;
+            }
+            .hamburger-menu-btn {
+                display: block;
+            }
+            .hero-features {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            .hero-actions .btn {
+                width: 100%;
+            }
+            .hero-actions {
+                flex-direction: column;
+                width: 100%;
+            }
+            .catalog-box {
+                padding: 2rem 1rem;
+            }
+            .player-dark-section {
+                padding: 0.75rem;
+            }
+            .tab-content {
+                padding: 1.5rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Watermarks scolaires en filigrane d'arrière-plan -->
+    <svg class="school-watermark watermark-cap" width="100" height="100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"></path></svg>
+    <svg class="school-watermark watermark-book" width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+    <svg class="school-watermark watermark-atom" width="100" height="100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="3"></circle><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(30, 12, 12)"></ellipse><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-30, 12, 12)"></ellipse></svg>
+    <svg class="school-watermark watermark-math" width="105" height="105" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="9" x2="15" y2="15"></line><line x1="15" y1="9" x2="9" y2="15"></line></svg>
+
+    <!-- Overlay & Drawer Menu pour mobile -->
+    <div id="drawerOverlay" class="drawer-overlay"></div>
+    <div id="mobileDrawer" class="mobile-drawer">
+        <div class="drawer-header">
+            <span style="font-weight:900; color:var(--primary); font-size:1.3rem;">Menu Navigation</span>
+            <button id="drawerCloseBtn" class="drawer-close-btn">&times;</button>
+        </div>
+        <ul class="drawer-links">
+            <li><a class="drawer-link active" data-target-page="landing" href="#">Accueil</a></li>
+            <li><a class="drawer-link" data-target-page="landing" href="#catalogSection">Catalogue Cours</a></li>
+            <li><a class="drawer-link" data-target-page="landing" href="#b2gSection">Sponsoring B2G</a></li>
+            <li><a class="drawer-link" data-target-page="player" href="#">Lecteur VOD</a></li>
+            <li><a class="drawer-link" data-target-page="dashboard" href="#" style="background-color: var(--primary-glow); color:var(--primary);">Espace ESEF</a></li>
+        </ul>
+    </div>
+
+    <!-- Notification Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Navigation Header -->
+    <header class="navbar">
+        <div class="container navbar-container">
+            <a href="#" class="logo-container" data-link-page="landing">
+                <div class="logo-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                </div>
+                Dirasa<span>Market</span>
+            </a>
+
+            <nav class="nav-desktop">
+                <ul class="nav-links-desktop">
+                    <li><a class="nav-link active" data-link-page="landing">Accueil</a></li>
+                    <li><a class="nav-link" data-link-page="landing" href="#catalogSection">Catalogue</a></li>
+                    <li><a class="nav-link" data-link-page="landing" href="#b2gSection">Impact B2G</a></li>
+                    <li><a class="nav-link" data-link-page="player">Lecteur VOD</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions" style="display: flex; gap: 0.5rem; align-items:center;">
+                <button class="btn btn-outline" data-link-page="dashboard" style="padding: 0.5rem 1rem; font-size: 0.85rem;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+                    Espace ESEF
+                </button>
+                
+                <button id="hamburgerBtn" class="hamburger-menu-btn" aria-label="Ouvrir le menu">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================== -->
+    <!-- PAGE 1: LANDING PAGE -->
+    <!-- ============================================== -->
+    <main id="landingPage" class="page active">
+        
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                        <span>Exclusivité ESEF Maroc • Programme P2P / B2G</span>
+                    </div>
+                    <h1 class="hero-title">
+                        Propulsez l'éducation marocaine de demain avec <span>DirasaMarket</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        Des cours vidéo de haute qualité conçus par les futurs enseignants de l'ESEF, conformes au programme scolaire national. Une éducation solidaire et innovante, propulsée par le sponsoring régional des AREF.
+                    </p>
+                    <div class="hero-actions">
+                        <button class="btn btn-secondary btn-lg" id="heroExploreBtn">
+                            Explorer les cours
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                        </button>
+                        <button class="btn btn-outline btn-lg" data-link-page="dashboard">
+                            Créer et Vendre un cours
+                        </button>
+                    </div>
+                    <div class="hero-features">
+                        <div class="hero-feature-card">
+                            <div class="hero-feature-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            </div>
+                            <span class="hero-feature-text">70% de gains créateurs net</span>
+                        </div>
+                        <div class="hero-feature-card">
+                            <div class="hero-feature-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            </div>
+                            <span class="hero-feature-text">Programme MEN 100% officiel</span>
+                        </div>
+                        <div class="hero-feature-card">
+                            <div class="hero-feature-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            </div>
+                            <span class="hero-feature-text">Bourses zones rurales AREF</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hero-visual">
+                    <div class="hero-illustration-container">
+                        <div class="hero-mock-video">
+                            <!-- SVG lines to look educational / digital -->
+                            <svg class="hero-mock-curves" width="100%" height="100%" viewBox="0 0 400 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M10 200 C 100 100, 200 240, 390 50" stroke="#3B82F6" stroke-width="3" />
+                                <path d="M10 180 C 120 40, 180 200, 390 120" stroke="#047857" stroke-width="2" />
+                            </svg>
+                            <div class="hero-play-icon" data-link-page="player">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                            </div>
+                            <div style="position: absolute; bottom: 1.25rem; left: 1.25rem; color: white; text-align: left; text-shadow: 0 2px 4px rgba(0,0,0,0.5);">
+                                <span class="badge badge-recommande" style="margin-bottom:0.5rem;">Démo interactive</span>
+                                <h4 style="font-weight:700; font-size:1.1rem; margin:0;">Didactique des Mathématiques</h4>
+                                <p style="font-size:0.75rem; opacity:0.9; margin:0;">Par Youssef Alami, ESEF Fès</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Modèles et Charte business -->
+        <section class="section">
+            <div class="container">
+                <div class="section-title-container">
+                    <span class="section-badge">Charte Logique & Monétisation</span>
+                    <h2 class="section-headline">Un écosystème Peer-to-Peer & Government</h2>
+                </div>
+
+                <div class="concept-grid">
+                    <div class="concept-card math">
+                        <div class="concept-icon-box blue">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                        </div>
+                        <h3 class="concept-title">Règle de Commission 70/30</h3>
+                        <p class="concept-desc">
+                            L'hébergement et l'upload sont 100% gratuits pour les étudiants de l'ESEF. Une commission de 30% est perçue uniquement sur les ventes pour maintenir les serveurs vidéo, et **70% des revenus nets reviennent directement à l'étudiant créateur**.
+                        </p>
+                    </div>
+
+                    <div class="concept-card svt">
+                        <div class="concept-icon-box green">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                        </div>
+                        <h3 class="concept-title">Boost Algorithmique Premium</h3>
+                        <p class="concept-desc">
+                            Pour un forfait fixe de **50 DH**, boostez la visibilité de votre cours. Le paiement applique le badge algorithmique **"Recommandé"** et le propulse en première position de la page d'accueil pour générer un trafic ciblé garanti.
+                        </p>
+                    </div>
+
+                    <div class="concept-card phys">
+                        <div class="concept-icon-box amber">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                        </div>
+                        <h3 class="concept-title">Impact Rural & Sponsoring B2G</h3>
+                        <p class="concept-desc">
+                            Les Académies Régionales d'Éducation (AREF) parrainent des bourses de gratuité pour les zones rurales. Les inspecteurs publics parcourent la plateforme pour évaluer et repérer les enseignants les plus talentueux du pays.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Catalogue interactif -->
+        <section class="section section-alt" id="catalogSection">
+            <div class="container">
+                <div class="catalog-box">
+                    <div class="section-title-container" style="margin-bottom: 2.5rem;">
+                        <span class="section-badge">Catalogue de cours</span>
+                        <h2 class="section-headline">Soutien Scolaire de Niveau ESEF</h2>
+                    </div>
+
+                    <div class="filter-wrapper">
+                        <div class="level-pills">
+                            <button class="level-pill active" data-filter-level="Tous">Tous les niveaux</button>
+                            <button class="level-pill" data-filter-level="Primaire">Primaire</button>
+                            <button class="level-pill" data-filter-level="Collège">Collège</button>
+                            <button class="level-pill" data-filter-level="Lycée">Lycée</button>
+                        </div>
+
+                        <div class="subject-pills">
+                            <button class="subject-pill-btn active" data-filter-subject="Tous">Toutes les matières</button>
+                            <button class="subject-pill-btn" data-filter-subject="Mathématiques">Mathématiques</button>
+                            <button class="subject-pill-btn" data-filter-subject="SVT">SVT</button>
+                            <button class="subject-pill-btn" data-filter-subject="Physique-Chimie">Physique-Chimie</button>
+                            <button class="subject-pill-btn" data-filter-subject="Français">Français</button>
+                            <button class="subject-pill-btn" data-filter-subject="Philosophie">Philosophie</button>
+                        </div>
+                    </div>
+
+                    <!-- Grille des cours -->
+                    <div class="cards-grid" id="courseGrid">
+                        <!-- Loaded dynamically via JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sponsoring B2G -->
+        <section class="section" id="b2gSection">
+            <div class="container">
+                <div class="b2g-showcase">
+                    <div class="b2g-box-grid">
+                        <div>
+                            <span class="sponsoring-tag">Partenariat Académique (B2G)</span>
+                            <h2 class="sponsoring-title">L'engagement solidaire des AREF marocaines</h2>
+                            <p class="sponsoring-desc">
+                                DirasaMarket collabore étroitement avec les Académies Régionales d'Éducation et de Formation (AREF) pour subventionner des bourses de cours vidéo gratuits pour les élèves vivant en milieu rural isolé et repérer les futurs enseignants les plus talentueux de demain.
+                            </p>
+                            <div class="sponsoring-stats-grid">
+                                <div class="sponsor-stat-card">
+                                    <div class="sponsor-stat-val">+32%</div>
+                                    <div class="sponsor-stat-label">De réussite en zone rurale</div>
+                                </div>
+                                <div class="sponsor-stat-card">
+                                    <div class="sponsor-stat-val">12 500</div>
+                                    <div class="sponsor-stat-label">Bourses gratuites financées</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="background-color: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); padding: 2rem; border-radius: var(--radius-xl); backdrop-filter: blur(8px);">
+                            <h4 style="font-weight: 800; margin-bottom: 1rem; color: #34D399; font-size: 1.15rem; display:flex; align-items:center; gap:0.5rem;">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                                Espace Inspection & AREF
+                            </h4>
+                            <p style="font-size: 0.875rem; color: #E2E8F0; line-height: 1.6; margin-bottom: 1.5rem;">
+                                Les inspecteurs régionaux disposent d'un portail de supervision pour vérifier la conformité méthodologique des vidéos avec les référentiels nationaux marocains et présélectionner les meilleurs profs.
+                            </p>
+                            <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.25rem; font-size: 0.775rem; color: #94A3B8;">
+                                <span style="display:block; margin-bottom:0.25rem; text-transform:uppercase; font-weight:700;">AREF Partenaires Actives :</span>
+                                <strong style="color:white; font-size:0.825rem;">Marrakech-Safi, Casablanca-Settat, Fès-Meknès.</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Partners Logos -->
+        <section class="partners-section">
+            <div class="container">
+                <h3 class="partners-title">Ils parrainent DirasaMarket</h3>
+                <div class="logos-grid">
+                    <div style="display:flex; flex-direction:column; align-items:center; opacity: 0.5;">
+                        <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                        <span style="font-size: 0.6rem; font-weight:800; margin-top:0.5rem; text-align:center;">MINISTÈRE DE L'ÉDUCATION</span>
+                    </div>
+                    <div style="display:flex; flex-direction:column; align-items:center; opacity: 0.5;">
+                        <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"></circle><polygon points="12 8 8 12 12 16 16 12 12 8"></polygon></svg>
+                        <span style="font-size: 0.6rem; font-weight:800; margin-top:0.5rem; text-align:center;">AREF CASABLANCA-SETTAT</span>
+                    </div>
+                    <div style="display:flex; flex-direction:column; align-items:center; opacity: 0.5;">
+                        <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"></circle><polygon points="12 8 8 12 12 16 16 12 12 8"></polygon></svg>
+                        <span style="font-size: 0.6rem; font-weight:800; margin-top:0.5rem; text-align:center;">AREF MARRAKECH-SAFI</span>
+                    </div>
+                    <div style="display:flex; flex-direction:column; align-items:center; opacity: 0.5;">
+                        <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"></path></svg>
+                        <span style="font-size: 0.6rem; font-weight:800; margin-top:0.5rem; text-align:center;">ÉCOLE SUPÉRIEURE (ESEF)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ============================================== -->
+    <!-- PAGE 2: CREATOR DASHBOARD -->
+    <!-- ============================================== -->
+    <main id="dashboardPage" class="page">
+        <!-- Dashboard Welcome header -->
+        <header class="dashboard-header">
+            <div class="container dashboard-user-card">
+                <div class="dashboard-user-info">
+                    <div class="user-avatar-lg">YA</div>
+                    <div>
+                        <h1 class="dashboard-welcome">Bonjour, <span id="dashWelcomeName">Youssef</span> !</h1>
+                        <span class="badge badge-secondary" id="dashSchoolBadge">Étudiant Certifié • ESEF Fès</span>
+                    </div>
+                </div>
+                <div>
+                    <button class="btn btn-secondary" id="btnOpenUploadModal">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        Uploader un nouveau cours
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="container">
+            <div class="dash-layout">
+                <!-- Sidebar navigation on desktop -->
+                <aside class="dash-sidebar">
+                    <ul class="dash-sidebar-nav">
+                        <li><a class="dash-sidebar-link active"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg> Vue d'ensemble</a></li>
+                        <li><a class="dash-sidebar-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg> Mes cours</a></li>
+                        <li><a class="dash-sidebar-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg> Transactions</a></li>
+                        <li><a class="dash-sidebar-link" data-link-page="landing"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg> Retour au site</a></li>
+                    </ul>
+                </aside>
+
+                <div style="display:flex; flex-direction:column; gap:2rem; width:100%;">
+                    <!-- Stats Grid -->
+                    <section class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-content">
+                                <span class="stat-label">Solde Disponible (70% Net)</span>
+                                <span class="stat-value" id="statSoldeValue">1 400 DH</span>
+                            </div>
+                            <div class="stat-icon green">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-content">
+                                <span class="stat-label">Inscriptions Élèves</span>
+                                <span class="stat-value" id="statVentesValue">15</span>
+                            </div>
+                            <div class="stat-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-content">
+                                <span class="stat-label">Chiffre d'Affaires Brut</span>
+                                <span class="stat-value" id="statBrutValue">2 000 DH</span>
+                            </div>
+                            <div class="stat-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SaaS curve illustration -->
+                    <div class="dash-main-card" style="padding:1.5rem;">
+                        <h4 style="font-weight:700; color:var(--primary-dark); font-size:1.05rem;">Courbe de ventes mensuelle</h4>
+                        <div class="svg-chart-container">
+                            <svg width="100%" height="100%" viewBox="0 0 500 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Grid Lines -->
+                                <line x1="0" y1="20" x2="500" y2="20" stroke="#E2E8F0" stroke-width="1" />
+                                <line x1="0" y1="60" x2="500" y2="60" stroke="#E2E8F0" stroke-width="1" />
+                                <line x1="0" y1="100" x2="500" y2="100" stroke="#E2E8F0" stroke-width="1" />
+                                
+                                <!-- Curve Path -->
+                                <path d="M 20 110 Q 100 80 180 50 T 340 30 T 480 20" fill="none" stroke="var(--primary)" stroke-width="3" />
+                                <path d="M 20 110 Q 100 80 180 50 T 340 30 T 480 20 L 480 120 L 20 120 Z" fill="url(#chartGrad)" opacity="0.1" />
+                                
+                                <defs>
+                                    <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="var(--primary)" />
+                                        <stop offset="100%" stop-color="#fff" />
+                                    </linearGradient>
+                                </defs>
+                                
+                                <!-- Dots -->
+                                <circle cx="180" cy="50" r="4" fill="var(--primary)" />
+                                <circle cx="340" cy="30" r="4" fill="var(--primary)" />
+                                <circle cx="480" cy="20" r="4" fill="var(--secondary)" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Courses Table -->
+                    <div class="dash-main-card">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; flex-wrap:wrap; gap:1rem;">
+                            <h3 style="font-weight: 800; font-size: 1.25rem; color:var(--primary-dark);">Cours en ligne</h3>
+                            <span class="badge badge-secondary">Calculs de commission 70% net opérationnels</span>
+                        </div>
+                        
+                        <div class="table-container">
+                            <table class="custom-table">
+                                <thead>
+                                    <tr>
+                                        <th>Cours</th>
+                                        <th>Prix Unitaire</th>
+                                        <th>Inscriptions</th>
+                                        <th>Mes Revenus (70% Net)</th>
+                                        <th style="text-align:right;">Actions / Forfait Boost (50 DH)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="dashboardCoursesTableBody">
+                                    <!-- Loaded dynamically via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL UPLOAD NEW COURSE -->
+        <div class="modal" id="uploadModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title">Uploader un nouveau cours vidéo</h3>
+                    <button class="modal-close" id="btnCloseUploadModal">&times;</button>
+                </div>
+                <form id="uploadCourseForm">
+                    <div class="modal-body">
+                        <div class="form-group" style="margin-bottom: 1rem;">
+                            <label for="courseTitleInput">Titre du cours (conforme au programme national)</label>
+                            <input type="text" id="courseTitleInput" class="form-input" placeholder="ex: SVT - Tronc Commun : Écologie de terrain" required>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+                            <div class="form-group">
+                                <label for="courseLevelInput">Niveau Scolaire</label>
+                                <select id="courseLevelInput" class="form-select" required>
+                                    <option value="Primaire">Primaire</option>
+                                    <option value="Collège">Collège</option>
+                                    <option value="Lycée" selected>Lycée</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="courseSubjectInput">Matière</label>
+                                <select id="courseSubjectInput" class="form-select" required>
+                                    <option value="Mathématiques">Mathématiques</option>
+                                    <option value="SVT">SVT</option>
+                                    <option value="Physique-Chimie">Physique-Chimie</option>
+                                    <option value="Français">Français</option>
+                                    <option value="Philosophie">Philosophie</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 1.5rem;">
+                            <label for="coursePriceInput">Prix de vente souhaité (DH)</label>
+                            <input type="number" id="coursePriceInput" class="form-input" min="0" placeholder="ex: 120" required>
+                            <span style="font-size:0.75rem; color:var(--text-muted); margin-top:0.25rem;">
+                                L'inscription et l'upload sont gratuits, commission de 30% à la vente (70% net pour vous).
+                            </span>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 1rem;">
+                            <label>Vidéo du Cours (.mp4, max 500Mo)</label>
+                            <div class="file-upload-mock">
+                                <div class="file-upload-icon">
+                                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                                </div>
+                                <span style="font-weight:600; font-size:0.85rem; display:block; margin-bottom:0.25rem;">Déposer le fichier vidéo ici</span>
+                                <span style="font-size:0.75rem; color:var(--text-light);">Ou cliquez pour parcourir vos fichiers</span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Ressources PDF jointes (Fiche révision, Exercices corrigés...)</label>
+                            <input type="file" class="form-input" style="font-size:0.8rem;" disabled>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline" id="btnCancelUpload">Annuler</button>
+                        <button type="submit" class="btn btn-secondary">Publier le cours</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- ============================================== -->
+    <!-- PAGE 3: PLAYER VOD (VIEW COURSE) -->
+    <!-- ============================================== -->
+    <main id="playerPage" class="page">
+        <div class="container">
+            <div style="padding: 1.5rem 0 0.5rem 0; font-size: 0.85rem; color: var(--text-muted); display:flex; gap:0.5rem; align-items:center;">
+                <a href="#" data-link-page="landing" style="color:var(--primary); text-decoration:none; font-weight:500;">Accueil</a>
+                <span>/</span>
+                <span id="playerCoursePathTitle">Lycée / Mathématiques</span>
+            </div>
+
+            <!-- Course Title -->
+            <h1 id="playerCourseMainTitle" style="font-size: 1.75rem; font-weight:800; color:var(--primary-dark); margin-bottom:0.25rem;">
+                Mathématiques - Tronc Commun : Algèbre & Fonctions
+            </h1>
+            <p id="playerCourseTeacherName" style="font-size:0.9rem; color:var(--text-muted); margin-bottom:1.5rem; font-weight:500;">
+                Par Youssef Alami (ESEF Fès)
+            </p>
+
+            <!-- Video Player & Playlist Grid -->
+            <div class="player-grid">
+                <!-- Left: Mock Video Player -->
+                <div class="player-main-col">
+                    <div class="player-dark-section">
+                        <div class="mock-player">
+                            <video id="vodVideoPlayer" controls autoplay muted>
+                                <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" type="video/mp4">
+                                Votre navigateur ne supporte pas la lecture de vidéos.
+                            </video>
+                            <div class="player-watermark">Flux Sécurisé ESEF - DirasaMarket</div>
+                        </div>
+                    </div>
+                    
+                    <div style="background-color:white; border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 1.25rem; box-shadow: var(--shadow-sm); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+                        <div>
+                            <span style="font-size:0.75rem; text-transform:uppercase; color:var(--text-light); font-weight:700;">Lecture en cours :</span>
+                            <h3 id="playerVideoTitleUnderline" style="font-size:1.05rem; font-weight:700; color:var(--primary-dark);">Chapitre 1 : Introduction générale & Objectifs</h3>
+                        </div>
+                        <div>
+                            <button class="btn btn-outline" style="padding:0.4rem 0.8rem; font-size:0.8rem; width:auto; border-radius: var(--radius-sm);">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+                                Partager
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Playlist Chapters -->
+                <div class="playlist-card">
+                    <div class="playlist-header">
+                        Structure du cours Vidéo
+                    </div>
+                    <div class="playlist-body" id="playlistContainer">
+                        <!-- Loaded dynamically via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabs area for PDF Resources and Q&A -->
+            <div class="tabs-container" style="margin-bottom: 5rem;">
+                <div class="tabs-nav">
+                    <button class="tab-btn active" data-tab="tabResources">Fichiers Joints & PDF (2)</button>
+                    <button class="tab-btn" data-tab="tabQA">Questions & Réponses (Q&R)</button>
+                    <button class="tab-btn" data-tab="tabB2GInfo">Conformité & Impact B2G</button>
+                </div>
+
+                <div class="tab-content">
+                    <!-- Tab Panel 1: Resources -->
+                    <div class="tab-panel active" id="tabResources">
+                        <h3 style="font-size: 1.15rem; font-weight:700; margin-bottom:1rem; color:var(--primary-dark);">Documents de révision téléchargeables</h3>
+                        <p style="font-size:0.875rem; color:var(--text-muted); margin-bottom:1.5rem;">
+                            Téléchargez les résumés de cours officiels et les fiches d'exercices d'application rédigés par l'enseignant ESEF pour ce cours.
+                        </p>
+                        
+                        <div style="display:flex; flex-direction:column; gap:1rem;">
+                            <!-- PDF 1 -->
+                            <div style="display:flex; justify-content:space-between; align-items:center; background-color:var(--bg-card); padding:1.1rem; border-radius:var(--radius-lg); border:1px solid var(--border-color); flex-wrap:wrap; gap:1rem;">
+                                <div style="display:flex; align-items:center; gap:0.75rem;">
+                                    <div style="color:var(--accent);">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                                    </div>
+                                    <div>
+                                        <strong style="font-size:0.9rem; display:block; color:var(--primary-dark);">Resume_Cours_Algebre_TC.pdf</strong>
+                                        <span style="font-size:0.75rem; color:var(--text-muted);">PDF de synthèse • 1.4 Mo • Conforme au programme MEN</span>
+                                    </div>
+                                </div>
+                                <button class="btn btn-outline btn-sm resource-download-btn" data-file="Resume_Cours_Algebre_TC.pdf" style="padding:0.4rem 0.8rem; font-size:0.8rem; width:auto; border-radius: var(--radius-sm);">
+                                    Télécharger
+                                </button>
+                            </div>
+                            
+                            <!-- PDF 2 -->
+                            <div style="display:flex; justify-content:space-between; align-items:center; background-color:var(--bg-card); padding:1.1rem; border-radius:var(--radius-lg); border:1px solid var(--border-color); flex-wrap:wrap; gap:1rem;">
+                                <div style="display:flex; align-items:center; gap:0.75rem;">
+                                    <div style="color:var(--accent);">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                                    </div>
+                                    <div>
+                                        <strong style="font-size:0.9rem; display:block; color:var(--primary-dark);">Fiche_Exercices_Polynomes.pdf</strong>
+                                        <span style="font-size:0.75rem; color:var(--text-muted);">Exercices corrigés • 2.1 Mo • Rédigé sous supervision ESEF</span>
+                                    </div>
+                                </div>
+                                <button class="btn btn-outline btn-sm resource-download-btn" data-file="Fiche_Exercices_Polynomes.pdf" style="padding:0.4rem 0.8rem; font-size:0.8rem; width:auto; border-radius: var(--radius-sm);">
+                                    Télécharger
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab Panel 2: Q&A -->
+                    <div class="tab-panel" id="tabQA">
+                        <div class="qa-list" id="playerQAList">
+                            <!-- Loaded dynamically via JS -->
+                        </div>
+
+                        <!-- Ask question form -->
+                        <div class="qa-form-container">
+                            <h4 style="font-size:1rem; font-weight:700; margin-bottom:1rem; color:var(--primary-dark);">Poser une question à l'enseignant</h4>
+                            <form id="playerQAForm" class="qa-form">
+                                <div class="form-group">
+                                    <textarea id="qaQuestionInput" class="form-textarea" rows="3" placeholder="Saisissez votre question de cours ou détaillez votre blocage..." required></textarea>
+                                </div>
+                                <div style="display:flex; justify-content:flex-end;">
+                                    <button type="submit" class="btn btn-secondary" style="width:auto;">
+                                        Envoyer ma question
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Tab Panel 3: B2G & Certification Info -->
+                    <div class="tab-panel" id="tabB2GInfo">
+                        <h3 style="font-size: 1.15rem; font-weight:700; margin-bottom:1rem; color:var(--primary-dark);">Conformité ESEF & AREF</h3>
+                        <p style="font-size:0.9rem; color:var(--text-muted); line-height:1.6; margin-bottom:1.5rem;">
+                            Afin d'assurer une qualité pédagogique conforme aux exigences marocaines, chaque cours subit une vérification stricte :
+                        </p>
+                        
+                        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap:1.5rem;">
+                            <div style="background-color:var(--bg-card); padding:1.25rem; border-radius:var(--radius-lg); border-left:4px solid var(--primary); border: 1px solid var(--border-color); border-left-color: var(--primary);">
+                                <h4 style="font-weight:700; font-size:0.95rem; color:var(--primary-dark); margin-bottom:0.5rem;">Conformité didactique</h4>
+                                <p style="font-size:0.8rem; color:var(--text-muted); line-height:1.5;">
+                                    Les contenus pédagogiques sont supervisés et validés par les tuteurs et inspecteurs de l'École Supérieure de l'Éducation (ESEF) pour valider la transmission didactique.
+                                </p>
+                            </div>
+                            
+                            <div style="background-color:var(--bg-card); padding:1.25rem; border-radius:var(--radius-lg); border-left:4px solid var(--secondary); border: 1px solid var(--border-color); border-left-color: var(--secondary);">
+                                <h4 style="font-weight:700; font-size:0.95rem; color:var(--secondary-hover); margin-bottom:0.5rem;">Impact National & AREF</h4>
+                                <p style="font-size:0.8rem; color:var(--text-muted); line-height:1.5;">
+                                    Ce cours est agréé par les Académies Régionales d'Éducation (AREF) et est subventionné pour être proposé gratuitement aux élèves issus du milieu rural marocain.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-logo-desc">
+                    <a href="#" class="footer-logo" data-link-page="landing">
+                        <div class="footer-logo-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                        </div>
+                        DirasaMarket
+                    </a>
+                    <p class="footer-desc">
+                        Première plateforme P2P et B2G marocaine permettant aux futurs enseignants de l'ESEF de publier des cours vidéo conformes au programme national.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="footer-col-title">Navigation</h4>
+                    <ul class="footer-links">
+                        <li><a class="footer-link" data-link-page="landing">Accueil</a></li>
+                        <li><a class="footer-link" data-link-page="landing" href="#catalogSection">Catalogue</a></li>
+                        <li><a class="footer-link" data-link-page="dashboard">Dashboard Créateur</a></li>
+                        <li><a class="footer-link" data-link-page="player">Lecteur VOD</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-col-title">Impact AREF</h4>
+                    <ul class="footer-links">
+                        <li><a class="footer-link" data-link-page="landing" href="#b2gSection">Parrainage B2G</a></li>
+                        <li><a class="footer-link" data-link-page="landing" href="#b2gSection">Bourses Rurales</a></li>
+                        <li><a class="footer-link" data-link-page="landing" href="#b2gSection">Recrutement National</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-col-title">Partenaires</h4>
+                    <ul class="footer-links" style="font-size:0.8rem; color:#94A3B8; line-height:1.5;">
+                        <li>Ministère de l'Éducation Nationale</li>
+                        <li>École Supérieure de l'Éducation (ESEF)</li>
+                        <li>Académies Régionales d'Éducation (AREF)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 DirasaMarket. Conçu pour l'ESEF Maroc. Tous droits réservés.</p>
+                <div class="footer-b2g-badge">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    Axe B2G Agrée par l'État
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script Javascript de l'application -->
+    <script>
+        // État global de l'application (Simulé localement)
+        const state = {
+            user: {
+                name: "Youssef Alami",
+                school: "ESEF Fès",
+                specialty: "Mathématiques Lycée",
+                avatar: "YA",
+                balance: 1400,
+                salesCount: 15,
+                grossEarnings: 2000
+            },
+            
+            courses: [
+                {
+                    id: 1,
+                    title: "Mathématiques - Tronc Commun : Algèbre & Fonctions",
+                    level: "Lycée",
+                    subject: "Mathématiques",
+                    price: 150,
+                    creator: "Youssef Alami",
+                    school: "ESEF Fès",
+                    rating: 4.8,
+                    reviews: 24,
+                    boosted: true,
+                    sales: 10,
+                    svgTheme: "math"
+                },
+                {
+                    id: 2,
+                    title: "Mathématiques - Tronc Commun : Géométrie de l'Espace",
+                    level: "Lycée",
+                    subject: "Mathématiques",
+                    price: 100,
+                    creator: "Youssef Alami",
+                    school: "ESEF Fès",
+                    rating: 4.5,
+                    reviews: 12,
+                    boosted: false,
+                    sales: 5,
+                    svgTheme: "geom"
+                },
+                {
+                    id: 3,
+                    title: "SVT - Collège (3ème APIC) : Tectonique des Plaques",
+                    level: "Collège",
+                    subject: "SVT",
+                    price: 120,
+                    creator: "Sanaa Merimi",
+                    school: "ESEF Rabat",
+                    rating: 4.9,
+                    reviews: 32,
+                    boosted: true,
+                    sales: 45,
+                    svgTheme: "bio"
+                },
+                {
+                    id: 4,
+                    title: "Physique-Chimie - 2ème BAC PC : Mécanique Newtonienne",
+                    level: "Lycée",
+                    subject: "Physique-Chimie",
+                    price: 180,
+                    creator: "Hamza Bennani",
+                    school: "ESEF Marrakech",
+                    rating: 4.7,
+                    reviews: 18,
+                    boosted: true,
+                    sales: 29,
+                    svgTheme: "phys"
+                },
+                {
+                    id: 5,
+                    title: "Français - 1ère BAC : Analyse complète de 'La Boîte à Merveilles'",
+                    level: "Lycée",
+                    subject: "Français",
+                    price: 100,
+                    creator: "Aminata Diop",
+                    school: "ESEF Agadir",
+                    rating: 4.9,
+                    reviews: 41,
+                    boosted: false,
+                    sales: 68,
+                    svgTheme: "fr"
+                },
+                {
+                    id: 6,
+                    title: "Mathématiques - Primaire (6ème AEP) : Fractions & Décimaux",
+                    level: "Primaire",
+                    subject: "Mathématiques",
+                    price: 80,
+                    creator: "Khadija Radi",
+                    school: "ESEF Casablanca",
+                    rating: 4.6,
+                    reviews: 15,
+                    boosted: false,
+                    sales: 14,
+                    svgTheme: "math2"
+                },
+                {
+                    id: 7,
+                    title: "Philosophie - 2ème BAC : L'Art, la Vérité et la Justice",
+                    level: "Lycée",
+                    subject: "Philosophie",
+                    price: 90,
+                    creator: "Omar Tazi",
+                    school: "ESEF Oujda",
+                    rating: 4.5,
+                    reviews: 9,
+                    boosted: false,
+                    sales: 8,
+                    svgTheme: "phil"
+                }
+            ],
+
+            comments: [
+                {
+                    id: 1,
+                    courseId: 1,
+                    author: "Amine K.",
+                    role: "Élève (Lycée)",
+                    date: "Il y a 2 heures",
+                    text: "Merci pour cette explication claire sur les fonctions associées. Est-ce qu'il y aura un exercice corrigé sur les polynômes de degré 2 dans les fichiers joints ?",
+                    reply: {
+                        author: "Youssef Alami",
+                        role: "Instructeur ESEF",
+                        text: "Bonjour Amine ! Oui absolument, j'ai ajouté le PDF 'Fiche_Exercices_Polynomes.pdf' dans l'onglet des ressources jointes. Bon courage !"
+                    }
+                },
+                {
+                    id: 2,
+                    courseId: 1,
+                    author: "Sara B.",
+                    role: "Élève (Lycée)",
+                    date: "Hier",
+                    text: "Je bloque un peu sur le passage à la minute 08:45 sur la décomposition. Quelqu'un peut m'expliquer ?",
+                    reply: null
+                }
+            ],
+
+            activePage: "landing",
+            activeCourseId: 1,
+            filters: {
+                level: "Tous",
+                subject: "Tous"
+            }
+        };
+
+        // Placeholders SVG
+        const svgPlaceholders = {
+            math: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225" width="100%" height="100%"><defs><linearGradient id="g-math" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#EF4444"/><stop offset="100%" stop-color="#F87171"/></linearGradient></defs><rect width="400" height="225" fill="url(#g-math)"/><g opacity="0.1"><circle cx="200" cy="112" r="150" fill="none" stroke="#fff" stroke-width="2"/><line x1="50" y1="112" x2="350" y2="112" stroke="#fff" stroke-width="2"/><line x1="200" y1="20" x2="200" y2="200" stroke="#fff" stroke-width="2"/></g><text x="50%" y="45%" dominant-baseline="middle" text-anchor="middle" fill="#fff" font-family="'Outfit', sans-serif" font-weight="900" font-size="32">MATHS</text><text x="50%" y="65%" dominant-baseline="middle" text-anchor="middle" fill="#fff" font-family="'Outfit', sans-serif" font-weight="600" font-size="16">Tronc Commun - Algèbre</text></svg>`,
+            geom: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225" width="100%" height="100%"><defs><linearGradient id="g-geom" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#D97706"/><stop offset="100%" stop-color="#F59E0B"/></linearGradient></defs><rect width="400" height="225" fill="url(#g-geom)"/><g opacity="0.15"><polygon points="200,30 320,180 80,180" fill="none" stroke="#fff" stroke-width="2"/></g><text x="50%" y="45%" dominant-baseline="middle" text-anchor="middle" fill="#fff" font-family="'Outfit', sans-serif" font-weight="900" font-size="32">GÉOMÉTRIE</text><text x="50%" y="65%" dominant-baseline="middle" text-anchor="middle" fill="#fff" font-family="'Outfit', sans-serif" font-weight="600" font-size="16">L'Espace & Volumes</text></svg>`,
+            bio: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225" width="100%" height="100%"><defs><linearGradient id="g-bio" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#047857"/><stop offset="100%" stop-color="#10B981"/></linearGradient></defs><rect width="400" height="225" fill="url(#g-bio)"/><g opacity="0.15"><path d="M100,160 Q200,80 300,160 M120,130 Q200,60 280,130" fill="none" stroke="#fff" stroke-width="2"/></g><text x="50%" y="45%" dominant-baseline="middle" text-anchor="middle" fill="#fff" font-family="'Outfit', sans-serif" font-weight="900" font-size="32">SVT</text><text x="50%" y="65%" dominant-baseline="middle" text-anchor="middle" fill="#fff" font-family="'Outfit', sans-serif" font-weight="600" font-size="16">Tectonique des Plaques</text></svg>`,
+            phys: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225" width="100%" height="100%"><defs><linearGradient id="g-phys" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#2563EB"/><stop offset="100%" stop-color="#60A5FA"/></linearGradient></defs><rect width="400" height="225" fill="url(#g-phys)"/><g opacity="0.2"><circle cx="200" cy="112" r="60" fill="none" stroke="#fff" stroke-width="1.5"/></g><text x="50%" y="45%" dominant-baseline="middle" text-anchor="middle" fill="#fff" font-family="'Outfit', sans-serif" font-weight="900" font-size="32">PHYSIQUE</text><text x="50%" y="65%" dominant-baseline="middle" text-anchor="middle" fill="#fff" font-family="'Outfit', sans-serif" font-weight="600" font-size="16">Mécanique Newtonienne</text></svg>`,
+            fr: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225" width="100%" height="100%"><defs><linearGradient id="g-fr" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#8B5CF6"/><stop offset="100%" stop-color="#A78BFA"/></linearGradient></defs><rect width="400" height="225" fill="url(#g-fr)"/><text x="50%" y="45%" dominant-baseline="middle" text-anchor="middle" fill="#fff" font-family="'Outfit', sans-serif" font-weight="900" font-size="32">FRANÇAIS</text><text x="50%" y="65%" dominant-baseline="middle" text-anchor="middle" fill="#fff" font-family="'Outfit', sans-serif" font-weight="600" font-size="16">La Boîte à Merveilles</text></svg>`,
+            math2: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225" width="100%" height="100%"><defs><linearGradient id="g-math2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#059669"/><stop offset="100%" stop-color="#34D399"/></linearGradient></defs><rect width="400" height="225" fill="url(#g-math2)"/><text x="50%" y="45%" dominant-baseline="middle" text-anchor="middle" fill="#fff" font-family="'Outfit', sans-serif" font-weight="900" font-size="32">MATHS</text><text x="50%" y="65%" dominant-baseline="middle" text-anchor="middle" fill="#fff" font-family="'Outfit', sans-serif" font-weight="600" font-size="16">Fractions (Primaire)</text></svg>`,
+            phil: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225" width="100%" height="100%"><defs><linearGradient id="g-phil" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4F46E5"/><stop offset="100%" stop-color="#818CF8"/></linearGradient></defs><rect width="400" height="225" fill="url(#g-phil)"/><text x="50%" y="45%" dominant-baseline="middle" text-anchor="middle" fill="#fff" font-family="'Outfit', sans-serif" font-weight="900" font-size="32">PHILOSOPHIE</text><text x="50%" y="65%" dominant-baseline="middle" text-anchor="middle" fill="#fff" font-family="'Outfit', sans-serif" font-weight="600" font-size="16">L'Art, la Vérité, la Justice</text></svg>`,
+            default: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225" width="100%" height="100%"><defs><linearGradient id="g-def" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#1E3A8A"/><stop offset="100%" stop-color="#047857"/></linearGradient></defs><rect width="400" height="225" fill="url(#g-def)"/><text x="50%" y="45%" dominant-baseline="middle" text-anchor="middle" fill="#fff" font-family="'Outfit', sans-serif" font-weight="900" font-size="32">DIRASA MARKET</text><text x="50%" y="65%" dominant-baseline="middle" text-anchor="middle" fill="#fff" font-family="'Outfit', sans-serif" font-weight="600" font-size="16">Programme Scolaire</text></svg>`
+        };
+
+        // --- TOAST NOTIFICATIONS ---
+        function showToast(message, type = "success") {
+            const container = document.getElementById("toastContainer");
+            if (!container) return;
+
+            const toast = document.createElement("div");
+            toast.className = `toast ${type === 'info' ? 'toast-info' : type === 'accent' ? 'toast-accent' : ''}`;
+            
+            let icon = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>`;
+            if (type === 'info') {
+                icon = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>`;
+            } else if (type === 'accent') {
+                icon = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 22 22 2 22"></polygon><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>`;
+            }
+
+            toast.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                    <div style="color: inherit; display: flex; align-items: center;">${icon}</div>
+                    <div class="toast-content">${message}</div>
+                </div>
+                <button class="toast-close">&times;</button>
+            `;
+
+            container.appendChild(toast);
+
+            const timer = setTimeout(() => {
+                toast.style.animation = "slideOutRight 0.3s ease-in forwards";
+                toast.addEventListener("animationend", () => toast.remove());
+            }, 4000);
+
+            toast.querySelector(".toast-close").addEventListener("click", () => {
+                clearTimeout(timer);
+                toast.remove();
+            });
+        }
+
+        // --- NAVIGATION DYNAMIQUE CORRIGÉE (MOBILE DRAWER INCLUS) ---
+        function initNavigation() {
+            const drawer = document.getElementById("mobileDrawer");
+            const overlay = document.getElementById("drawerOverlay");
+            const hamburgerBtn = document.getElementById("hamburgerBtn");
+            const closeBtn = document.getElementById("drawerCloseBtn");
+
+            // Ouvrir / Fermer Drawer mobile
+            const openDrawer = () => {
+                drawer.classList.add("open");
+                overlay.classList.add("open");
+            };
+
+            const closeDrawer = () => {
+                drawer.classList.remove("open");
+                overlay.classList.remove("open");
+            };
+
+            if (hamburgerBtn) hamburgerBtn.addEventListener("click", openDrawer);
+            if (closeBtn) closeBtn.addEventListener("click", closeDrawer);
+            if (overlay) overlay.addEventListener("click", closeDrawer);
+
+            // Connecter tous les liens à clic (Desktop et Mobile)
+            const handleLinkClick = (e, targetPage, targetAnchor) => {
+                e.preventDefault();
+                closeDrawer();
+
+                // 1. Changer de page si nécessaire
+                if (state.activePage !== targetPage) {
+                    navigate(targetPage);
+                }
+
+                // 2. Faire défiler si ancre ciblée
+                if (targetAnchor) {
+                    setTimeout(() => {
+                        const el = document.querySelector(targetAnchor);
+                        if (el) {
+                            el.scrollIntoView({ behavior: "smooth", block: "start" });
+                        }
+                    }, 100);
+                }
+            };
+
+            // Liens Desktop
+            document.querySelectorAll(".nav-link").forEach(link => {
+                link.addEventListener("click", (e) => {
+                    const page = link.getAttribute("data-link-page");
+                    const anchor = link.getAttribute("href");
+                    const isAnchor = anchor && anchor.startsWith("#");
+                    handleLinkClick(e, page, isAnchor ? anchor : null);
+                });
+            });
+
+            // Boutons d'action standards
+            document.querySelectorAll("[data-link-page]").forEach(btn => {
+                // S'assurer de ne pas doubler l'écouteur si c'est déjà un nav-link
+                if (btn.classList.contains("nav-link")) return;
+                btn.addEventListener("click", (e) => {
+                    const page = btn.getAttribute("data-link-page");
+                    handleLinkClick(e, page, null);
+                });
+            });
+
+            // Liens Mobile Drawer
+            document.querySelectorAll(".drawer-link").forEach(link => {
+                link.addEventListener("click", (e) => {
+                    const page = link.getAttribute("data-target-page");
+                    const anchor = link.getAttribute("href");
+                    const isAnchor = anchor && anchor.startsWith("#");
+                    handleLinkClick(e, page, isAnchor ? anchor : null);
+
+                    // Mettre à jour l'état actif dans le drawer
+                    document.querySelectorAll(".drawer-link").forEach(l => l.classList.remove("active"));
+                    link.classList.add("active");
+                });
+            });
+
+            // Bouton explorer
+            const exploreBtn = document.getElementById("heroExploreBtn");
+            if (exploreBtn) {
+                exploreBtn.addEventListener("click", () => {
+                    const el = document.getElementById("catalogSection");
+                    if (el) el.scrollIntoView({ behavior: "smooth" });
+                });
+            }
+        }
+
+        function navigate(pageId) {
+            state.activePage = pageId;
+            
+            // Switch pages
+            document.querySelectorAll(".page").forEach(page => {
+                page.classList.remove("active");
+            });
+            
+            const targetPageEl = document.getElementById(pageId + "Page");
+            if (targetPageEl) {
+                targetPageEl.classList.add("active");
+            }
+
+            // Sync active state in navbar
+            document.querySelectorAll(".nav-link").forEach(link => {
+                if (link.getAttribute("data-link-page") === pageId && !link.getAttribute("href")) {
+                    link.classList.add("active");
+                } else {
+                    link.classList.remove("active");
+                }
+            });
+
+            if (pageId === "dashboard") {
+                renderDashboard();
+            } else if (pageId === "player") {
+                renderPlayerPage();
+            } else if (pageId === "landing") {
+                renderCourseGrid();
+            }
+            
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        // --- FILTRAGE CATALOGUE ---
+        function initFilters() {
+            document.querySelectorAll("[data-filter-level]").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    document.querySelectorAll("[data-filter-level]").forEach(b => b.classList.remove("active"));
+                    btn.classList.add("active");
+                    state.filters.level = btn.getAttribute("data-filter-level");
+                    renderCourseGrid();
+                });
+            });
+
+            document.querySelectorAll("[data-filter-subject]").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    document.querySelectorAll("[data-filter-subject]").forEach(b => b.classList.remove("active"));
+                    btn.classList.add("active");
+                    state.filters.subject = btn.getAttribute("data-filter-subject");
+                    renderCourseGrid();
+                });
+            });
+        }
+
+        // --- CATALOGUE RENDER ---
+        function renderCourseGrid() {
+            const grid = document.getElementById("courseGrid");
+            if (!grid) return;
+
+            grid.innerHTML = "";
+
+            const filteredCourses = state.courses.filter(course => {
+                const levelMatch = state.filters.level === "Tous" || course.level === state.filters.level;
+                const subjectMatch = state.filters.subject === "Tous" || course.subject === state.filters.subject;
+                return levelMatch && subjectMatch;
+            });
+
+            if (filteredCourses.length === 0) {
+                grid.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 4rem 1rem; color: var(--text-muted);">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin-bottom:1rem; opacity:0.5;"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></svg>
+                        <p style="font-weight:700; font-size:1.2rem; color:var(--primary-dark);">Aucun cours disponible</p>
+                        <p style="font-size:0.875rem;">Revenez plus tard ou modifiez vos filtres.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const sortedCourses = [...filteredCourses].sort((a, b) => (b.boosted ? 1 : 0) - (a.boosted ? 1 : 0));
+
+            sortedCourses.forEach(course => {
+                const card = document.createElement("div");
+                
+                // Assigner des classes thématiques de couleur selon la matière
+                let subjectClass = "default";
+                if (course.subject === "Mathématiques") {
+                    subjectClass = course.svgTheme === "geom" ? "geom" : "math";
+                } else if (course.subject === "SVT") {
+                    subjectClass = "svt";
+                } else if (course.subject === "Physique-Chimie" || course.subject === "Physique") {
+                    subjectClass = "phys";
+                } else if (course.subject === "Français") {
+                    subjectClass = "fr";
+                } else if (course.subject === "Philosophie") {
+                    subjectClass = "phil";
+                }
+
+                card.className = `card-course ${subjectClass}`;
+                const thumbnailSvg = svgPlaceholders[course.svgTheme] || svgPlaceholders.default;
+                
+                card.innerHTML = `
+                    <div class="card-thumb-area">
+                        ${thumbnailSvg}
+                        <div class="card-badge-overlay">
+                            <span class="badge badge-primary" style="background-color:rgba(255,255,255,0.9);">${course.level}</span>
+                            ${course.boosted ? '<span class="badge badge-recommande"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="margin-right:2px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg> Recommandé</span>' : ''}
+                        </div>
+                    </div>
+                    <div class="card-body-area">
+                        <span class="card-subject-tag">${course.subject}</span>
+                        <h3 class="card-title-text" title="${course.title}">${course.title}</h3>
+                        
+                        <div class="card-instructor-box">
+                            <div class="card-avatar">${course.creator.split(" ").map(n => n[0]).join("")}</div>
+                            <div>
+                                <span class="card-inst-name">${course.creator}</span>
+                                <span class="card-inst-school">${course.school}</span>
+                            </div>
+                        </div>
+
+                        <div class="card-footer-area">
+                            <div style="display:flex; flex-direction:column;">
+                                <span style="font-size:0.65rem; color:var(--text-light); text-transform:uppercase; font-weight:700;">Prix</span>
+                                <span class="card-price">${course.price} DH</span>
+                            </div>
+                            <div style="display:flex; gap:0.5rem;">
+                                <button class="btn btn-outline btn-sm action-preview-btn" data-id="${course.id}" style="padding:0.4rem 0.8rem; font-size:0.8rem; width:auto; border-radius:var(--radius-md);">Aperçu</button>
+                                <button class="btn btn-secondary btn-sm action-buy-btn" data-id="${course.id}" data-price="${course.price}" style="padding:0.4rem 0.8rem; font-size:0.8rem; width:auto; border-radius:var(--radius-md);">Acheter</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            // Action Preview Click
+            grid.querySelectorAll(".action-preview-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    state.activeCourseId = parseInt(btn.getAttribute("data-id"));
+                    navigate("player");
+                });
+            });
+
+            // Action Buy Click
+            grid.querySelectorAll(".action-buy-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const id = parseInt(btn.getAttribute("data-id"));
+                    const price = parseInt(btn.getAttribute("data-price"));
+                    simulatePurchase(id, price);
+                });
+            });
+        }
+
+        // --- SIMULATE PURCHASE ---
+        function simulatePurchase(courseId, price) {
+            const course = state.courses.find(c => c.id === courseId);
+            if (!course) return;
+
+            if (course.creator === state.user.name) {
+                showToast("C'est votre cours ! Allez sur le Dashboard pour voir vos statistiques.", "accent");
+                return;
+            }
+
+            showToast(`Inscription réussie au cours : "${course.title}".`, "success");
+            
+            // Simuler une vente sur le compte créateur après 3s
+            setTimeout(() => {
+                const myCourses = state.courses.filter(c => c.creator === state.user.name);
+                if (myCourses.length > 0) {
+                    const chosen = myCourses[Math.floor(Math.random() * myCourses.length)];
+                    const net = chosen.price * 0.70;
+                    
+                    state.user.balance += net;
+                    state.user.salesCount += 1;
+                    state.user.grossEarnings += chosen.price;
+                    chosen.sales += 1;
+
+                    showToast(`🔥 Vente simulée : Un élève a acheté "${chosen.title}" ! +${net.toFixed(0)} DH (70% net, commission 30% déduite).`, "info");
+                    
+                    if (state.activePage === "dashboard") {
+                        renderDashboard();
+                    }
+                }
+            }, 3000);
+        }
+
+        // --- RENDER CREATOR DASHBOARD ---
+        function renderDashboard() {
+            const welcomeEl = document.getElementById("dashWelcomeName");
+            if (welcomeEl) welcomeEl.textContent = state.user.name;
+
+            const schoolEl = document.getElementById("dashSchoolBadge");
+            if (schoolEl) schoolEl.textContent = `Étudiant Certifié • ${state.user.school}`;
+
+            const soldeVal = document.getElementById("statSoldeValue");
+            if (soldeVal) soldeVal.textContent = `${state.user.balance.toFixed(0)} DH`;
+
+            const ventesVal = document.getElementById("statVentesValue");
+            if (ventesVal) ventesVal.textContent = `${state.user.salesCount} Inscriptions`;
+
+            const brutVal = document.getElementById("statBrutValue");
+            if (brutVal) brutVal.textContent = `${state.user.grossEarnings.toFixed(0)} DH`;
+
+            const tbody = document.getElementById("dashboardCoursesTableBody");
+            if (!tbody) return;
+
+            tbody.innerHTML = "";
+            const myCourses = state.courses.filter(c => c.creator === state.user.name);
+
+            if (myCourses.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="5" style="text-align: center; padding: 3rem; color: var(--text-muted);">
+                            Vous n'avez publié aucun cours. Cliquez sur "Uploader un nouveau cours" pour commencer !
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            myCourses.forEach(course => {
+                const row = document.createElement("tr");
+                const thumbnailSvg = svgPlaceholders[course.svgTheme] || svgPlaceholders.default;
+                const gross = course.price * course.sales;
+                const net = gross * 0.7;
+
+                row.innerHTML = `
+                    <td>
+                        <div class="dashboard-course-row">
+                            <div style="width:64px; height:36px; border-radius:var(--radius-sm); overflow:hidden; flex-shrink:0; border:1px solid var(--border-color);">
+                                ${thumbnailSvg}
+                            </div>
+                            <div class="dashboard-course-info">
+                                <span class="dashboard-course-title">${course.title}</span>
+                                <span style="font-size:0.75rem; color:var(--text-light);">${course.level} • ${course.subject}</span>
+                            </div>
+                        </div>
+                    </td>
+                    <td><strong>${course.price} DH</strong></td>
+                    <td>${course.sales}</td>
+                    <td>
+                        <div style="display:flex; flex-direction:column;">
+                            <span style="font-weight:700; color:var(--primary);">${net.toFixed(0)} DH</span>
+                            <span style="font-size:0.7rem; color:var(--text-light);">Brut: ${gross} DH</span>
+                        </div>
+                    </td>
+                    <td style="text-align:right;">
+                        <div style="display:flex; align-items:center; gap:0.5rem; justify-content:flex-end;">
+                            ${course.boosted 
+                                ? `<span class="badge badge-recommande"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="margin-right:2px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg> Boosté Premium</span>`
+                                : `<button class="btn btn-accent action-boost-btn" data-id="${course.id}" style="padding:0.4rem 0.8rem; font-size:0.75rem; width:auto; border-radius:var(--radius-md);">
+                                     Boost (50 DH)
+                                   </button>`
+                            }
+                            <button class="btn btn-outline btn-sm action-view-player" data-id="${course.id}" style="padding:0.4rem 0.8rem; font-size:0.75rem; width:auto; border-radius:var(--radius-md); border-color:var(--border-color);">
+                                Player
+                            </button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+
+            tbody.querySelectorAll(".action-boost-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const id = parseInt(btn.getAttribute("data-id"));
+                    activatePremiumBoost(id);
+                });
+            });
+
+            tbody.querySelectorAll(".action-view-player").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    state.activeCourseId = parseInt(btn.getAttribute("data-id"));
+                    navigate("player");
+                });
+            });
+        }
+
+        // --- ACTIVATE PREMIUM BOOST ---
+        function activatePremiumBoost(courseId) {
+            const course = state.courses.find(c => c.id === courseId);
+            if (!course) return;
+
+            if (state.user.balance < 50) {
+                showToast("Solde insuffisant pour le Boost (forfait de 50 DH requis).", "accent");
+                return;
+            }
+
+            state.user.balance -= 50;
+            course.boosted = true;
+
+            showToast(`🚀 Boost Premium activé pour le cours "${course.title}" ! Forfait 50 DH déduit de votre solde.`, "success");
+            renderDashboard();
+        }
+
+        // --- DASHBOARD FORM UPLOAD ---
+        function initDashboardUpload() {
+            const modal = document.getElementById("uploadModal");
+            const openBtn = document.getElementById("btnOpenUploadModal");
+            const closeBtn = document.getElementById("btnCloseUploadModal");
+            const cancelBtn = document.getElementById("btnCancelUpload");
+            const form = document.getElementById("uploadCourseForm");
+
+            if (!modal || !openBtn || !closeBtn || !cancelBtn || !form) return;
+
+            openBtn.addEventListener("click", () => {
+                modal.classList.add("active");
+            });
+
+            const closeModal = () => modal.classList.remove("active");
+            closeBtn.addEventListener("click", closeModal);
+            cancelBtn.addEventListener("click", closeModal);
+            modal.addEventListener("click", (e) => {
+                if (e.target === modal) closeModal();
+            });
+
+            form.addEventListener("submit", (e) => {
+                e.preventDefault();
+
+                const title = document.getElementById("courseTitleInput").value;
+                const level = document.getElementById("courseLevelInput").value;
+                const subject = document.getElementById("courseSubjectInput").value;
+                const price = parseInt(document.getElementById("coursePriceInput").value) || 0;
+
+                const themes = ["math", "geom", "phys", "bio", "fr", "phil"];
+                const randomTheme = themes[Math.floor(Math.random() * themes.length)];
+
+                const newCourse = {
+                    id: state.courses.length + 1,
+                    title: title,
+                    level: level,
+                    subject: subject,
+                    price: price,
+                    creator: state.user.name,
+                    school: state.user.school,
+                    rating: 5.0,
+                    reviews: 0,
+                    boosted: false,
+                    sales: 0,
+                    svgTheme: randomTheme
+                };
+
+                state.courses.push(newCourse);
+                closeModal();
+                form.reset();
+
+                showToast(`🎉 Votre cours "${title}" a été mis en ligne avec succès sur DirasaMarket !`, "success");
+                renderDashboard();
+            });
+        }
+
+        // --- PLAYER PAGE ---
+        function renderPlayerPage() {
+            const course = state.courses.find(c => c.id === state.activeCourseId);
+            if (!course) return;
+
+            const pathTitle = document.getElementById("playerCoursePathTitle");
+            if (pathTitle) pathTitle.textContent = `${course.level} / ${course.subject}`;
+
+            const mainTitle = document.getElementById("playerCourseMainTitle");
+            if (mainTitle) mainTitle.textContent = course.title;
+
+            const teacherName = document.getElementById("playerCourseTeacherName");
+            if (teacherName) teacherName.textContent = `Par ${course.creator} (${course.school})`;
+
+            renderPlaylist(course);
+            renderQASection();
+            updateMockPlayerVideoTitle("Chapitre 1 : Introduction générale & Objectifs");
+        }
+
+        function renderPlaylist(course) {
+            const playlistBody = document.getElementById("playlistContainer");
+            if (!playlistBody) return;
+
+            playlistBody.innerHTML = "";
+
+            const modules = [
+                {
+                    title: "Module 1 : Fondements et Introduction",
+                    videos: [
+                        { id: "v1", title: "1. Introduction générale et Objectifs", duration: "05:12" },
+                        { id: "v2", title: "2. Concepts de base et définitions clés", duration: "10:45" }
+                    ]
+                },
+                {
+                    title: "Module 2 : Méthodologie et Analyse",
+                    videos: [
+                        { id: "v3", title: "3. Démonstrations & Preuves théoriques", duration: "18:30" },
+                        { id: "v4", title: "4. Applications directes du cours", duration: "12:15" },
+                        { id: "v5", title: "5. Pièges classiques à éviter", duration: "09:50" }
+                    ]
+                },
+                {
+                    title: "Module 3 : Exercices de Synthèse et Devoirs",
+                    videos: [
+                        { id: "v6", title: "6. Résolution guidée d'un sujet d'examen", duration: "25:40" },
+                        { id: "v7", title: "7. Conclusion et fiches de synthèse", duration: "04:15" }
+                    ]
+                }
+            ];
+
+            modules.forEach((mod, modIdx) => {
+                const modGroup = document.createElement("div");
+                modGroup.className = "module-group";
+
+                modGroup.innerHTML = `
+                    <div class="module-title">
+                        <span>${mod.title}</span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </div>
+                    <ul class="module-videos" id="mod-list-${modIdx}"></ul>
+                `;
+
+                const vList = modGroup.querySelector(`#mod-list-${modIdx}`);
+
+                mod.videos.forEach((vid, vidIdx) => {
+                    const isFirst = modIdx === 0 && vidIdx === 0;
+                    const li = document.createElement("li");
+                    li.className = `playlist-video-item ${isFirst ? 'active' : ''}`;
+                    li.setAttribute("data-video-title", vid.title);
+                    li.setAttribute("data-video-id", vid.id);
+
+                    li.innerHTML = `
+                        <div class="playlist-video-item-icon">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        </div>
+                        <span>${vid.title}</span>
+                        <span class="playlist-video-meta">${vid.duration}</span>
+                    `;
+
+                    li.addEventListener("click", () => {
+                        playlistBody.querySelectorAll(".playlist-video-item").forEach(item => item.classList.remove("active"));
+                        li.classList.add("active");
+                        updateMockPlayerVideoTitle(vid.title);
+                        showToast(`Lecture : ${vid.title}`, "info");
+                    });
+
+                    vList.appendChild(li);
+                });
+
+                playlistBody.appendChild(modGroup);
+            });
+        }
+
+        function updateMockPlayerVideoTitle(title) {
+            const videoTitleEl = document.getElementById("playerVideoTitleUnderline");
+            if (videoTitleEl) videoTitleEl.textContent = title;
+        }
+
+        // --- TABS CONTROLS ---
+        function initTabs() {
+            document.querySelectorAll("[data-tab]").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const container = btn.closest(".tabs-container");
+                    container.querySelectorAll("[data-tab]").forEach(b => b.classList.remove("active"));
+                    container.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+
+                    btn.classList.add("active");
+                    const targetPanelId = btn.getAttribute("data-tab");
+                    const panel = document.getElementById(targetPanelId);
+                    if (panel) panel.classList.add("active");
+                });
+            });
+
+            document.querySelectorAll(".resource-download-btn").forEach(btn => {
+                btn.addEventListener("click", (e) => {
+                    e.preventDefault();
+                    const fileName = btn.getAttribute("data-file") || "document.pdf";
+                    showToast(`📥 Téléchargement de "${fileName}" lancé...`, "success");
+                });
+            });
+        }
+
+        // --- QUESTIONS / REPONSES (Q&R) ---
+        function renderQASection() {
+            const qaListEl = document.getElementById("playerQAList");
+            if (!qaListEl) return;
+
+            qaListEl.innerHTML = "";
+            const courseComments = state.comments.filter(c => c.courseId === state.activeCourseId);
+
+            if (courseComments.length === 0) {
+                qaListEl.innerHTML = `
+                    <div style="text-align: center; padding: 2rem; color: var(--text-muted); font-size: 0.9rem;">
+                        Aucune question de cours pour le moment.
+                    </div>
+                `;
+                return;
+            }
+
+            courseComments.forEach(comm => {
+                const item = document.createElement("div");
+                item.className = "qa-item";
+
+                let replyHtml = "";
+                if (comm.reply) {
+                    replyHtml = `
+                        <div class="qa-reply">
+                            <div class="qa-reply-header">
+                                <div class="instructor-avatar" style="width:24px; height:24px; font-size:0.7rem;">
+                                    ${comm.reply.author.split(" ").map(n => n[0]).join("")}
+                                </div>
+                                <span class="qa-user-name" style="font-size:0.85rem;">${comm.reply.author}</span>
+                                <span class="qa-reply-badge">${comm.reply.role}</span>
+                            </div>
+                            <div class="qa-text" style="margin-left:1.75rem; font-size:0.875rem;">
+                                ${comm.reply.text}
+                            </div>
+                        </div>
+                    `;
+                }
+
+                item.innerHTML = `
+                    <div class="qa-user">
+                        <div class="instructor-avatar" style="width:28px; height:28px; font-size:0.75rem; background-color:var(--bg-alt); color:var(--text-main);">
+                            ${comm.author.split(" ").map(n => n[0]).join("")}
+                        </div>
+                        <div style="display:flex; flex-direction:column;">
+                            <span class="qa-user-name">${comm.author}</span>
+                            <span style="font-size:0.7rem; color:var(--text-light);">${comm.role}</span>
+                        </div>
+                        <span class="qa-date">${comm.date}</span>
+                    </div>
+                    <p class="qa-text">${comm.text}</p>
+                    ${replyHtml}
+                `;
+                qaListEl.appendChild(item);
+            });
+        }
+
+        function initPlayerQA() {
+            const qaForm = document.getElementById("playerQAForm");
+            if (!qaForm) return;
+
+            qaForm.addEventListener("submit", (e) => {
+                e.preventDefault();
+
+                const input = document.getElementById("qaQuestionInput");
+                if (!input || !input.value.trim()) return;
+
+                const text = input.value.trim();
+
+                const newComment = {
+                    id: state.comments.length + 1,
+                    courseId: state.activeCourseId,
+                    author: "Ayoub T. (Visiteur)",
+                    role: "Élève marocain",
+                    date: "À l'instant",
+                    text: text,
+                    reply: null
+                };
+
+                state.comments.push(newComment);
+                input.value = "";
+                renderQASection();
+                showToast("Votre question a été publiée !", "success");
+
+                const activeCourse = state.courses.find(c => c.id === state.activeCourseId);
+                setTimeout(() => {
+                    if (activeCourse && activeCourse.id === state.activeCourseId) {
+                        newComment.reply = {
+                            author: activeCourse.creator,
+                            role: "Instructeur ESEF",
+                            text: `Bonjour Ayoub ! Merci pour votre question. C'est un point très important du programme. Je vous conseille de revoir le module 2 à la 05:40 où j'explique en détail cette démonstration.`
+                        };
+                        renderQASection();
+                        showToast(`🔔 Réponse reçue de ${activeCourse.creator} !`, "info");
+                    }
+                }, 5000);
+            });
+        }
+
+        // --- BOOTSTRAP APP ---
+        document.addEventListener("DOMContentLoaded", () => {
+            initNavigation();
+            initFilters();
+            renderCourseGrid();
+            renderDashboard();
+            initDashboardUpload();
+            initTabs();
+            initPlayerQA();
+            navigate("landing");
+        });
+    </script>
+</body>
+</html>
